@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>波克城市周边美食地图</title>
+    <!-- 引入高德地图JS API -->
+    <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=e18e66edf3e406ef922d9bc9b02e93fc"></script>
+    <style>
+        #container {
+            width: 100%;
+            height: 100vh;
+        }
+
+        #legend {
+            position: absolute;
+            top: 100px;
+            left: 10px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 0 5px #999;
+            z-index: 1000;
+            display: block;
+        }
+        #legend h4 {
+            margin-top: 0;
+        }
+        #legend .legend-item {
+            margin: 4px 0;
+            padding: 4px 6px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.15s ease;
+            user-select: none;
+        }
+        #legend .legend-item:hover {
+            background-color: rgba(79, 70, 229, 0.12);
+        }
+        #legend .legend-item img {
+            width: 20px;
+            margin-right: 6px;
+            flex-shrink: 0;
+        }
+        #legend .legend-item.disabled {
+            cursor: default;
+            opacity: 0.5;
+        }
+        #legend .legend-item.disabled:hover {
+            background-color: transparent;
+        }
+        #toggleLegend {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 1001;
+            background: #fff;
+            border: none;
+            padding: 15px 20px; /* 增大按钮的内边距 */
+            font-size: 18px;    /* 增大字体大小 */
+            border-radius: 10px; /* 增加圆角 */
+            cursor: pointer;
+            box-shadow: 0 0 10px #999; /* 增强按钮的阴影效果 */
+            font-weight: bold;  /* 让文字更加醒目 */
+        }
+
+        .info-card {
+            width: 260px;
+            padding: 12px;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        .info-card-title {
+            margin: 0 0 8px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .info-card-score {
+            margin-bottom: 8px;
+            color: #f59e0b;
+            font-size: 14px;
+        }
+
+        .info-card-labels {
+            margin-bottom: 8px;
+        }
+
+        .info-card-label {
+            display: inline-block;
+            margin: 0 6px 6px 0;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-size: 12px;
+            line-height: 20px;
+        }
+
+        .info-card-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+    </style>
+</head>
+<body>
+<div id="container"></div>
+<button id="toggleLegend">隐藏图例</button>
+<div id="legend">
+    <h4>图例</h4>
+    <p>加载中...</p>
+
+</div>
+<script type="text/javascript">
+    //图例
+    var toggle = document.getElementById('toggleLegend');
+    var legend = document.getElementById('legend');
+
+    toggle.onclick = function() {
+        if (legend.style.display === 'none') {
+            legend.style.display = 'block';
+            toggle.textContent = '隐藏图例';
+        } else {
+            legend.style.display = 'none';
+            toggle.textContent = '显示图例';
+        }
+    };
+
+    var map;
+
+    function createIcon(markerData) {
+        return new AMap.Icon({
+            size: new AMap.Size(markerData.imageSize[0], markerData.imageSize[1]),
+            image: markerData.image,
+            imageSize: new AMap.Size(markerData.imageSize[0], markerData.imageSize[1])
+        });
+    }
+
+    function escapeHtml(value) {
+        return String(value || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function buildScoreText(score) {
+        var safeScore = Number(score);
+
+        if (Number.isNaN(safeScore)) {
+            safeScore = 0;
+        }
+
+        if (safeScore < 0) {
+            safeScore = 0;
+        }
+
+        if (safeScore > 5) {
+            safeScore = 5;
+        }
+
+        return safeScore + '/5分';
+    }
+
+    function buildInfoCard(markerData) {
+        var labels = Array.isArray(markerData.kLabel) ? markerData.kLabel : [];
+        var labelsHtml = labels.map(function(label) {
+            return '<span class="info-card-label">' + escapeHtml(label) + '</span>';
+        }).join('');
+
+        return [
+            '<div class="info-card">',
+            '<div class="info-card-title">', escapeHtml(markerData.kTitle || markerData.title), '</div>',
+            '<div class="info-card-score">评分：', escapeHtml(buildScoreText(markerData.kScore)), '</div>',
+            labelsHtml ? '<div class="info-card-labels">' + labelsHtml + '</div>' : '',
+            '<div class="info-card-text">', escapeHtml(markerData.ktext || ''), '</div>',
+            '</div>'
+        ].join('');
+    }
+
+    // 创建标记的函数
+    function createMarker(markerData) {
+        var markerOptions = {
+            position: new AMap.LngLat(markerData.position[0], markerData.position[1]),
+            title: markerData.title // 设置标记的名称
+        };
+
+        if (markerData.image) {
+            markerOptions.icon = createIcon(markerData); // 设置图标
+        }
+
+        var marker = new AMap.Marker(markerOptions);
+
+        // 创建信息窗口
+        var infoWindow = new AMap.InfoWindow({
+            content: buildInfoCard(markerData), // 信息窗口的内容
+            offset: new AMap.Pixel(0, -30) // 信息窗口的偏移量
+        });
+
+        // 为标记添加点击事件，点击标记时显示信息窗口
+        marker.on('click', function() {
+            infoWindow.open(map, marker.getPosition()); // 在标记位置打开信息窗口
+        });
+
+        marker.setMap(map);
+
+        return { marker: marker, infoWindow: infoWindow };
+    }
+
+    function renderLegend(markers, markerRegistry) {
+        legend.innerHTML = '<h4>图例</h4>';
+
+        markers.forEach(function(markerData, index) {
+            var item = document.createElement('div');
+            var image = document.createElement('img');
+
+            image.src = markerData.image || '';
+            image.alt = markerData.text;
+
+            item.className = 'legend-item';
+            item.appendChild(image);
+            item.appendChild(document.createTextNode(markerData.text));
+
+            var entry = markerRegistry && markerRegistry[index];
+
+            if (entry) {
+                item.title = '点击在地图上查看：' + (markerData.text || markerData.title || '');
+                item.addEventListener('click', function() {
+                    var position = entry.marker.getPosition();
+                    map.setCenter(position); // 平移到对应位置
+                    entry.infoWindow.open(map, position); // 弹出与点击图标一致的卡片
+                });
+            } else {
+                item.classList.add('disabled');
+            }
+
+            legend.appendChild(item);
+        });
+    }
+
+    function addRoutes() {
+        //2、添加路线标记
+        //2.1 游轮航线
+        // 多个地铁站的经纬度
+        var ferryLine = [
+            [114.294686,30.550602],
+            [114.297382,30.575406]
+        ];
+
+        // 创建一个折线对象，连接所有地铁站
+        var ferryPolyline1 = new AMap.Polyline({
+            path: ferryLine, // 所有地铁站的经纬度路径
+            strokeColor: "#00ADEF", // 线路颜色（设置为明亮的蓝色以模拟水色）
+            strokeOpacity: 1, // 线路的透明度
+            strokeWeight: 4, // 线路的粗细
+            lineJoin: 'round', // 线条连接处样式
+            lineCap: 'round', // 线条的端点样式
+            strokeStyle: "dashed", // 设置线条为虚线
+            strokeDasharray: [10, 5, 10, 5] // 自定义虚线的样式，数组内为线段和间隙的长度
+        });
+
+
+        // 将折线添加到地图中
+        ferryPolyline1.setMap(map);
+
+        //2.2 源深路 - 陆家嘴
+        // 多个地铁站的经纬度
+        var metroLine1 = [
+            [121.530972,31.241346], // 汉口站-地铁站
+            [121.519286,31.240366], // 范湖-地铁站
+            [121.512464,31.238517],
+            [121.502133,31.23831]
+        ];
+
+        // 创建一个折线对象，连接所有地铁站
+        var metroPolyline1 = new AMap.Polyline({
+            path: metroLine1, // 所有地铁站的经纬度路径
+            strokeColor: "#5DB996", // 线路颜色
+            strokeOpacity: 1, // 线路的透明度
+            strokeWeight: 9, // 线路的粗细，数值越大越粗
+            lineJoin: 'round', // 线条连接处样式
+            lineCap: 'round' // 线条的端点样式
+        });
+
+        // 将折线添加到地图中
+        metroPolyline1.setMap(map);
+
+        //2.3 南京西路 - 四行仓库
+        // 多个地铁站的经纬度
+        var metroLine2 = [
+            [121.475133,31.232713],
+            [121.45998,31.229886],
+            [121.460092,31.241527],
+            [121.471474,31.242386]
+        ];
+
+        // 创建一个折线对象，连接所有地铁站
+        var metroPolyline2 = new AMap.Polyline({
+            path: metroLine2, // 所有地铁站的经纬度路径
+            strokeColor: "#8D0B41", // 线路颜色
+            strokeOpacity: 1, // 线路的透明度
+            strokeWeight: 9, // 线路的粗细，数值越大越粗
+            lineJoin: 'round', // 线条连接处样式
+            lineCap: 'round' // 线条的端点样式
+        });
+
+        // 将折线添加到地图中
+        metroPolyline2.setMap(map);
+    }
+
+    async function initMap() {
+        try {
+            var response = await fetch('./arroundRestaurant.json');
+
+            if (!response.ok) {
+                throw new Error('地图数据加载失败：' + response.status);
+            }
+
+            var mapData = await response.json();
+
+            map = new AMap.Map('container', {
+                resizeEnable: true,
+                zoom: mapData.map.zoom,
+                center: mapData.map.center
+            });
+
+            var markerRegistry = {};
+
+            mapData.markers.forEach(function(marker, index) {
+                if (marker.enabled === false) {
+                    return;
+                }
+
+                markerRegistry[index] = createMarker(marker);
+            });
+
+            renderLegend(mapData.markers, markerRegistry);
+
+            // addRoutes();
+        } catch (error) {
+            console.error(error);
+            legend.innerHTML = '<h4>图例</h4><p>加载失败，请确认同级 arroundRestaurant.json 可访问。</p>';
+        }
+    }
+
+    initMap();
+
+
+</script>
+</body>
+</html>

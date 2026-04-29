@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>热烈欢迎李溪妍莅临参观</title>
+    <style>
+        /* 基础样式复位 */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden; /* 防止出现滚动条 */
+            font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
+        }
+
+        /* 卡通背景：蓝天绿地 */
+        body {
+            background: linear-gradient(to bottom, #87CEEB 0%, #87CEEB 60%, #90EE90 60%, #90EE90 100%);
+            position: relative;
+        }
+
+        /* --- 装饰元素 (云朵, 星星, 气球) --- */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50px;
+            animation: floatClouds linear infinite;
+        }
+        .cloud::after, .cloud::before {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+        .cloud-1 { width: 100px; height: 40px; top: 10%; left: -150px; animation-duration: 20s; opacity: 0.8; }
+        .cloud-1::after { width: 50px; height: 50px; top: -25px; left: 15px; }
+        .cloud-1::before { width: 40px; height: 40px; top: -15px; left: 50px; }
+
+        .cloud-2 { width: 150px; height: 60px; top: 25%; left: -200px; animation-duration: 30s; animation-delay: 5s; opacity: 0.9; }
+        .cloud-2::after { width: 80px; height: 80px; top: -40px; left: 20px; }
+        .cloud-2::before { width: 60px; height: 60px; top: -20px; left: 70px; }
+
+        @keyframes floatClouds {
+            from { left: -200px; }
+            to { left: 100%; }
+        }
+
+        /* 漂浮的星星 */
+        .star {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #FFD700;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: floatStars 5s ease-in-out infinite;
+        }
+        @keyframes floatStars {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            50% { transform: translateY(-20px) rotate(20deg); opacity: 0.5; }
+        }
+
+        /* 漂浮的气球 */
+        .balloon {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            border-radius: 50%;
+            bottom: -100px;
+            animation: floatBalloons 15s linear infinite;
+        }
+        .balloon::after { /* 气球线 */
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 50px;
+            background: rgba(0,0,0,0.2);
+            bottom: -50px;
+            left: 19px;
+        }
+        @keyframes floatBalloons {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-120vh); }
+        }
+
+        /* --- 主体内容区 --- */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 80vh; /* 留出底部草地空间 */
+            text-align: center;
+        }
+
+        /* 跳动的彩虹标题 */
+        .welcome-title {
+            font-size: 4em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .welcome-title span {
+            display: inline-block;
+            animation: bounceText 0.6s ease infinite alternate;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+        }
+
+        /* 为每个汉字设置不同的颜色和动画延迟 */
+        .welcome-title span:nth-child(1) { color: #FF6B6B; animation-delay: 0s; }
+        .welcome-title span:nth-child(2) { color: #4ECDC4; animation-delay: 0.1s; }
+        .welcome-title span:nth-child(3) { color: #FFE66D; animation-delay: 0.2s; }
+        .welcome-title span:nth-child(4) { color: #FF6B6B; animation-delay: 0.3s; }
+        .welcome-title span:nth-child(5) { color: #4ECDC4; animation-delay: 0.4s; }
+        .welcome-title span:nth-child(6) { color: #FFE66D; animation-delay: 0.5s; }
+        .welcome-title span:nth-child(7) { color: #FF6B6B; animation-delay: 0.6s; }
+        .welcome-title span:nth-child(8) { color: #4ECDC4; animation-delay: 0.7s; }
+        .welcome-title span:nth-child(9) { color: #FFE66D; animation-delay: 0.8s; }
+        .welcome-title span:nth-child(10) { color: #FF6B6B; animation-delay: 0.9s; }
+        .welcome-title span:nth-child(11) { color: #4ECDC4; animation-delay: 1.0s; }
+
+        @keyframes bounceText {
+            100% { transform: translateY(-20px); text-shadow: 3px 23px 5px rgba(0,0,0,0.1); }
+        }
+
+        .name-highlight {
+            font-size: 1.2em;
+            background: linear-gradient(120deg, #ff9a9e 0%, #fad0c4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 0 10px;
+        }
+
+        /* --- 动起来的小动物 --- */
+        .animals-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 30px;
+        }
+
+        .animal-box {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            animation: floatAnimal 3s ease-in-out infinite;
+        }
+
+        @keyframes floatAnimal {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* 纯CSS绘制卡通熊猫 */
+        .panda {
+            background: white;
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            position: absolute;
+            bottom: 0;
+            left: 25px;
+            border: 4px solid #333;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .panda .ear {
+            background: #333;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            position: absolute;
+            top: -10px;
+        }
+        .panda .ear.left { left: -10px; }
+        .panda .ear.right { right: -10px; }
+        .panda .eye-patch {
+            background: #333;
+            width: 30px;
+            height: 35px;
+            border-radius: 50%;
+            position: absolute;
+            top: 25px;
+            transform: rotate(-15deg);
+        }
+        .panda .eye-patch.left { left: 15px; }
+        .panda .eye-patch.right { right: 15px; transform: rotate(15deg); }
+        .panda .eye-patch::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+        }
+        .panda .nose {
+            background: #333;
+            width: 15px;
+            height: 10px;
+            border-radius: 50%;
+            position: absolute;
+            top: 60px;
+            left: 42px;
+        }
+
+        /* 纯CSS绘制卡通兔子 */
+        .rabbit {
+            background: #FFE0BD;
+            border-radius: 50% 50% 40% 40%;
+            width: 90px;
+            height: 100px;
+            position: absolute;
+            bottom: 0;
+            left: 30px;
+            border: 4px solid #ccab88;
+        }
+        .rabbit .ear {
+            background: #FFE0BD;
+            width: 25px;
+            height: 70px;
+            border-radius: 50% 50% 0 0;
+            position: absolute;
+            top: -50px;
+            border: 4px solid #ccab88;
+            border-bottom: none;
+        }
+        .rabbit .ear::after { /* 耳朵粉色内廓 */
+            content: '';
+            position: absolute;
+            background: #FFB6C1;
+            width: 15px;
+            height: 50px;
+            border-radius: 50% 50% 0 0;
+            top: 10px;
+            left: 5px;
+        }
+        .rabbit .ear.left { left: 10px; transform: rotate(-10deg); }
+        .rabbit .ear.right { right: 10px; transform: rotate(10deg); }
+        .rabbit .eye {
+            background: #333;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            position: absolute;
+            top: 40px;
+        }
+        .rabbit .eye.left { left: 25px; }
+        .rabbit .eye.right { right: 25px; }
+        .rabbit .nose {
+            width: 0; height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 8px solid #FFB6C1;
+            position: absolute;
+            top: 55px;
+            left: 39px;
+        }
+
+        /* 打招呼的手手臂动画 */
+        .arm {
+            width: 20px;
+            height: 50px;
+            background: #333; /* 熊猫手臂颜色 */
+            border-radius: 10px;
+            position: absolute;
+            top: 60px;
+            transform-origin: top center;
+            animation: waveArm 1s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+        .panda-arm { left: 5px; background: #333; }
+        .rabbit-arm { right: 5px; background: #FFE0BD; border: 4px solid #ccab88; top: 55px;}
+
+        @keyframes waveArm {
+            0% { transform: rotate(20deg); }
+            100% { transform: rotate(80deg); }
+        }
+
+        /* --- 底部滚动欢迎毯 --- */
+        .welcome-mat {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 60px;
+            background: #FF6B6B;
+            border-top: 5px solid #fff;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.2);
+        }
+
+        .marquee-text {
+            white-space: nowrap;
+            font-size: 1.5em;
+            color: white;
+            font-weight: bold;
+            animation: marquee 15s linear infinite;
+            padding-left: 100%; /* 初始位置在最右侧 */
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* 增加一些花朵在草地上 */
+        .flower {
+            position: absolute;
+            bottom: 65px; /* 草地上方 */
+            width: 10px; height: 10px;
+            background: #FF1493;
+            border-radius: 50%;
+            animation: flowerPop 2s ease-in-out infinite;
+        }
+        .flower::after {
+            content: ''; position: absolute;
+            width: 10px; height: 10px;
+            background: #FF1493; border-radius: 50%;
+            top: -6px; left: 6px;
+        }
+        .flower::before {
+            content: ''; position: absolute;
+            width: 10px; height: 10px;
+            background: #FFD700; border-radius: 50%; /* 花芯 */
+            z-index: 1; top: -3px; left: 3px;
+        }
+
+        @keyframes flowerPop {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="cloud cloud-1"></div>
+<div class="cloud cloud-2"></div>
+
+<div class="star" style="top:15%; left:10%; animation-delay: 0s;"></div>
+<div class="star" style="top:30%; left:80%; animation-delay: 1s;"></div>
+<div class="star" style="top:50%; left:20%; animation-delay: 2s;"></div>
+<div class="star" style="top:10%; left:90%; animation-delay: 1.5s;"></div>
+
+<script>
+    function createBalloons() {
+        const colors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#FF9A9E', '#A18CD1'];
+        for (let i = 0; i < 5; i++) {
+            setTimeout(() => {
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                balloon.style.left = Math.random() * 90 + 'vw';
+                balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.animationDuration = (Math.random() * 5 + 10) + 's';
+                document.body.appendChild(balloon);
+
+                // 动画结束后移除元素，防止页面堆积
+                setTimeout(() => balloon.remove(), 15000);
+            }, i * 2000);
+        }
+    }
+    // 每隔一段时间生成一批气球
+    createBalloons();
+    setInterval(createBalloons, 10000);
+</script>
+
+<div class="main-container">
+    <div class="welcome-title">
+        <span>热</span><span>烈</span><span>欢</span><span>迎</span>
+        <span class="name-highlight">李</span><span class="name-highlight">溪</span><span class="name-highlight">妍</span>
+        <span>莅</span><span>临</span><span>参</span><span>观</span>
+    </div>
+
+    <p style="font-size: 1.5em; color: #555; background: rgba(255,255,255,0.5); padding: 10px; border-radius: 20px;">
+        我们非常荣幸您的到来！(🌸&nbsp;^▽^&nbsp;🌸)
+    </p>
+
+    <div class="animals-container">
+        <div class="animal-box">
+            <div class="arm panda-arm"></div> <div class="panda">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+            <div class="eye-patch left"></div>
+            <div class="eye-patch right"></div>
+            <div class="nose"></div>
+        </div>
+        </div>
+        <div class="animal-box" style="animation-delay: 0.5s;">
+            <div class="arm rabbit-arm"></div> <div class="rabbit">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+            <div class="eye left"></div>
+            
+            <div class="eye right"></div>
+            <div class="nose"></div>
+        </div>
+        </div>
+    </div>
+</div>
+
+<div class="flower" style="left: 15%; animation-delay: 0s;"></div>
+<div class="flower" style="left: 35%; animation-delay: 0.5s; background:#9370DB;"></div>
+<div class="flower::after" style="background:#9370DB;"></div> <div class="flower" style="left: 65%; animation-delay: 0.2s; background:#FFA500;"></div>
+<div class="flower" style="left: 85%; animation-delay: 0.7s;"></div>
+
+<div class="welcome-mat">
+    <div class="marquee-text">
+        李溪妍的亲临惠顾，令于俊昊这方朴陋之所倍感荣幸，真可谓蓬荜生辉。不仅带来了先进的思想与前瞻性的指导，更如春风化雨般极大地鼓舞了屋气。当以此为契机，在李溪妍的关怀与引领下，坚守初心、深耕业务，力争将各项工作推向新的高度，不负厚爱与期望。
+    </div>
+</div>
+
+</body>
+</html>

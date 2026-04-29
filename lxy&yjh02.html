@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>李溪妍&于俊昊 0305</title>
+    <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=e18e66edf3e406ef922d9bc9b02e93fc"></script>
+    <style>
+        body, html { margin: 0; padding: 0; font-family: "Microsoft YaHei", sans-serif; }
+        #container { width: 100%; height: 100vh; }
+
+        /* 图例样式 */
+        #legend {
+            position: absolute;
+            top: 100px; left: 10px;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 10px; border-radius: 5px;
+            box-shadow: 0 0 5px #999; z-index: 1000;
+        }
+        #toggleLegend {
+            position: absolute;
+            top: 10px; left: 10px; z-index: 1001;
+            background: #fff; border: none; padding: 15px 20px;
+            font-size: 18px; border-radius: 10px;
+            cursor: pointer; box-shadow: 0 0 10px #999; font-weight: bold;
+        }
+
+        /* --- 特殊图标跳动和发光动画 --- */
+        .custom-content-marker {
+            position: relative;
+            width: 40px;
+            height: 40px;
+        }
+
+        .pulse-icon {
+            width: 40px;
+            height: 40px;
+            background-image: url('https://yujunhao.oss-cn-huhehaote.aliyuncs.com/map/%E4%B8%AD%E9%A4%90.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            filter: drop-shadow(0 0 5px rgba(255, 75, 43, 0.8));
+            animation: bouncePulse 2s infinite ease-in-out;
+            cursor: pointer;
+        }
+
+        /* 创建一个向外扩散的光圈 */
+        .pulse-icon::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #ff4b2b;
+            animation: circleGlow 2s infinite;
+            z-index: -1;
+        }
+
+        @keyframes bouncePulse {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.15); }
+        }
+
+        @keyframes circleGlow {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        /* --- 惊喜卡片相关样式 --- */
+        #surpriseOverlay {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center; align-items: center;
+            z-index: 9999;
+            backdrop-filter: blur(5px);
+        }
+
+        .card-container {
+            position: relative;
+            width: 640px;
+            perspective: 1000px;
+            animation: cardAppear 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .gift-card {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.5);
+            border: 3px solid #fff;
+            color: #d81e06;
+        }
+
+        @media screen and (max-width: 768px) {
+            .card-container {
+                width: 90%; /* 在手机上占据屏幕宽度的 85% */
+            }
+
+            .gift-card {
+                padding: 20px; /* 稍微缩小内边距，给文字腾空间 */
+            }
+
+            .gift-card h2 {
+                font-size: 1.7rem; /* 标题自适应 */
+            }
+
+            .gift-card h3 {
+                font-size: 1.4rem;
+            }
+
+            .gift-card .menu {
+                font-size: 18px; /* 手机上字稍微大一点更易读 */
+            }
+        }
+
+        .gift-card h2 { margin: 0 0 10px 0; font-size: 24px; border-bottom: 2px dashed #f6adad; padding-bottom: 10px; }
+        .gift-card h3 { color: #e91e63; margin-bottom: 15px; }
+        .gift-card .menu { background: rgba(255,255,255,0.4); padding: 15px; border-radius: 10px; font-size: 14px; line-height: 1.8; text-align: left; margin-bottom: 20px; }
+        .gift-card .footer { font-weight: bold; font-size: 13px; color: #666; }
+
+        .close-btn {
+            margin-top: 20px;
+            background: #fff; border: none; padding: 10px 25px;
+            border-radius: 20px; cursor: pointer; font-weight: bold;
+            color: #ff4b2b; transition: 0.3s;
+        }
+        .close-btn:hover { transform: scale(1.1); background: #ff4b2b; color: #fff; }
+
+        @keyframes cardAppear {
+            0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .light-ray {
+            position: absolute; top: 50%; left: 50%;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            animation: rotateLight 10s linear infinite;
+        }
+
+        @keyframes rotateLight {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="surpriseOverlay">
+    <div class="light-ray"></div>
+    <div class="card-container">
+        <div class="gift-card">
+            <h2>✨ 惊喜待解锁 ✨</h2>
+            <h3>上海中心大厦 · ??餐厅</h3>
+            <div class="menu">
+                🍴 <b>精选菜单预览：</b><br>
+                • 鱼子酱三文鱼籽<br>
+                • 西班牙5J火腿沙拉<br>
+                • 极品和牛惠灵顿<br>
+                • ????
+            </div>
+            <p class="footer">📸 届时会有精彩事件，请打扮漂亮并带好相机哦！</p>
+            <button class="close-btn" onclick="hideSurprise()">收下惊喜</button>
+        </div>
+    </div>
+</div>
+
+<div id="container"></div>
+<button id="toggleLegend">隐藏图例</button>
+<div id="legend">
+    <h4>图例</h4>
+    <p><img src="https://yujunhao.oss-cn-huhehaote.aliyuncs.com/map/blue.png" style="width: 20px;"> 真如(于俊昊) </p>
+    <p><img src="https://yujunhao.oss-cn-huhehaote.aliyuncs.com/map/pink.png" style="width: 20px;"> 金桥地铁站(李溪妍) </p>
+    <p><img src="https://yujunhao.oss-cn-huhehaote.aliyuncs.com/map/%E4%B8%AD%E9%A4%90.png" style="width: 20px;"> 上海中心大厦 </p>
+</div>
+
+<script type="text/javascript">
+    var toggle = document.getElementById('toggleLegend');
+    var legend = document.getElementById('legend');
+    toggle.onclick = function() {
+        if (legend.style.display === 'none') {
+            legend.style.display = 'block';
+            toggle.textContent = '隐藏图例';
+        } else {
+            legend.style.display = 'none';
+            toggle.textContent = '显示图例';
+        }
+    };
+
+    var map = new AMap.Map('container', {
+        resizeEnable: true,
+        zoom: 14,
+        center: [121.505366, 31.23351]
+    });
+
+    var blueIcon = new AMap.Icon({
+        size: new AMap.Size(30, 30),
+        image: 'https://yujunhao.oss-cn-huhehaote.aliyuncs.com/map/pink.png',
+        imageSize: new AMap.Size(30, 30)
+    });
+
+    var kgIcon = new AMap.Icon({
+        size: new AMap.Size(30, 30),
+        image: 'https://yujunhao.oss-cn-huhehaote.aliyuncs.com/map/blue.png',
+        imageSize: new AMap.Size(30, 30)
+    });
+
+    function showSurprise() {
+        document.getElementById('surpriseOverlay').style.display = 'flex';
+    }
+
+    function hideSurprise() {
+        document.getElementById('surpriseOverlay').style.display = 'none';
+    }
+
+    // 修改后的 Marker 创建函数
+    function createMarker(lngLat, icon, title, isSurprise = false) {
+        var markerOptions = {
+            position: lngLat,
+            title: title,
+            offset: new AMap.Pixel(-20, -20) // 偏移量，确保中心对齐
+        };
+
+        if (isSurprise) {
+            // 为惊喜点设置动态 HTML 内容
+            markerOptions.content = `
+                <div class="custom-content-marker">
+                    <div class="pulse-icon"></div>
+                </div>
+            `;
+        } else {
+            markerOptions.icon = icon;
+        }
+
+        var marker = new AMap.Marker(markerOptions);
+
+        if (isSurprise) {
+            marker.on('click', function() {
+                showSurprise();
+            });
+        } else {
+            var infoWindow = new AMap.InfoWindow({
+                content: `<div style="padding:5px;">${title}</div>`,
+                offset: new AMap.Pixel(0, -30)
+            });
+            marker.on('click', function() {
+                infoWindow.open(map, marker.getPosition());
+            });
+        }
+
+        marker.setMap(map);
+    }
+
+    createMarker(new AMap.LngLat(121.404418, 31.248492), kgIcon, '真如');
+    createMarker(new AMap.LngLat(121.611336, 31.26085), blueIcon, '金桥地铁站');
+
+    // 上海中心大厦：现在它会跳动并闪烁
+    createMarker(new AMap.LngLat(121.505366, 31.23351), null, '上海中心大厦 ??餐厅', true);
+
+</script>
+</body>
+</html>

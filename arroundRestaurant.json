@@ -1,0 +1,140 @@
+{
+  "map": {
+    "zoom": 14,
+    "center": [121.393014, 31.232361]
+  },
+  "markers": [
+    {
+      "position": [121.393014, 31.232361],
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%232563eb'/><circle cx='32' cy='32' r='28' fill='none' stroke='white' stroke-width='4'/><text x='32' y='39' text-anchor='middle' font-size='18' font-family='Arial,sans-serif' font-weight='700' fill='white'>OF</text></svg>",
+      "imageSize": [36, 36],
+      "text": "波克城市-华大科技园E3楼",
+      "title": "华大科技园E3楼-波克城市",
+      "kTitle": "华大科技园E3楼-波克城市",
+      "kScore": 4.8,
+      "kLabel": ["公司", "办公", "起点"],
+      "ktext": "必须好评！",
+      "enabled": true
+    },
+    {
+      "position": [121.396029, 31.242246],
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%23dc2626'/><circle cx='32' cy='32' r='28' fill='none' stroke='white' stroke-width='4'/><text x='32' y='39' text-anchor='middle' font-size='18' font-family='Arial,sans-serif' font-weight='700' fill='white'>KR</text></svg>",
+      "imageSize": [36, 36],
+      "text": "孙家酱蟹손家네간장게장",
+      "title": "孙家酱蟹손家네간장게장",
+      "kTitle": "孙家酱蟹손家네간장게장",
+      "kScore": 4.7,
+      "kLabel": ["韩餐", "酱蟹", "猪脊汤"],
+      "ktext": "一家韩餐，招牌是梭子蟹",
+      "enabled": true
+    },
+    {
+      "position": [121.395382, 31.222507],
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%23ea580c'/><circle cx='32' cy='32' r='28' fill='none' stroke='white' stroke-width='4'/><text x='32' y='39' text-anchor='middle' font-size='17' font-family='Arial,sans-serif' font-weight='700' fill='white'>BBQ</text></svg>",
+      "imageSize": [36, 36],
+      "text": "西塔老太太（长风大悦城）",
+      "title": "西塔老太太（长风大悦城）",
+      "kTitle": "西塔老太太（长风大悦城）",
+      "kScore": 4.5,
+      "kLabel": ["韩餐", "烧烤"],
+      "ktext": "朴实无华的韩式连锁烤肉",
+      "enabled": true
+    },
+    {
+      "position": [121.389178, 31.227311],
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%23db2777'/><circle cx='32' cy='32' r='28' fill='none' stroke='white' stroke-width='4'/><text x='32' y='39' text-anchor='middle' font-size='18' font-family='Arial,sans-serif' font-weight='700' fill='white'>SU</text></svg>",
+      "imageSize": [36, 36],
+      "text": "鮨匠·割烹料理（桃源π商业广场店）",
+      "title": "鮨匠·割烹料理（桃源π商业广场店）",
+      "kTitle": "鮨匠·割烹料理（桃源π商业广场店）",
+      "kScore": 4.9,
+      "kLabel": ["日式", "海鲜", "刺身"],
+      "ktext": "2021年黑珍珠入围餐厅",
+      "enabled": true
+    },
+    {
+      "position": [121.386027, 31.227841],
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%23f59e0b'/><circle cx='32' cy='32' r='28' fill='none' stroke='white' stroke-width='4'/><text x='32' y='39' text-anchor='middle' font-size='18' font-family='Arial,sans-serif' font-weight='700' fill='white'>YK</text></svg>",
+      "imageSize": [36, 36],
+      "text": "串月长风町·烧鸟居酒屋",
+      "title": "串月长风町·烧鸟居酒屋",
+      "kTitle": "串月长风町·烧鸟居酒屋",
+      "kScore": 4.5,
+      "kLabel": ["日式", "烧鸟", "日料"],
+      "ktext": "武侠片般的居所",
+      "enabled": true
+    },
+    {
+      "position": [121.490871, 31.26207],
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%2316a34a'/><circle cx='32' cy='32' r='28' fill='none' stroke='white' stroke-width='4'/><text x='32' y='39' text-anchor='middle' font-size='18' font-family='Arial,sans-serif' font-weight='700' fill='white'>NE</text></svg>",
+      "imageSize": [36, 36],
+      "text": "吕老哈印象锅包肉",
+      "title": "吕老哈印象锅包肉",
+      "kTitle": "吕老哈印象锅包肉",
+      "kScore": 4.8,
+      "kLabel": ["东北菜", "锅包肉", "炖菜"],
+      "ktext": "黑龙江风格",
+      "enabled": true
+    },
+    {
+      "position": [121.421804, 31.21715],
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%23b91c1c'/><circle cx='32' cy='32' r='28' fill='none' stroke='white' stroke-width='4'/><text x='32' y='39' text-anchor='middle' font-size='18' font-family='Arial,sans-serif' font-weight='700' fill='white'>HP</text></svg>",
+      "imageSize": [36, 36],
+      "text": "京悦南门涮羊肉·鲜羊肉火锅（中山公园店）",
+      "title": "京悦南门涮羊肉·鲜羊肉火锅（中山公园店）",
+      "kTitle": "京悦南门涮羊肉·鲜羊肉火锅（中山公园店）",
+      "kScore": 4.6,
+      "kLabel": ["京爷", "铜锅", "羊肉", "麻将"],
+      "ktext": "地道老北京味儿",
+      "enabled": true
+    },
+    {
+      "position": [121.435454, 31.216368],
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%237c3aed'/><circle cx='32' cy='32' r='28' fill='none' stroke='white' stroke-width='4'/><text x='32' y='39' text-anchor='middle' font-size='18' font-family='Arial,sans-serif' font-weight='700' fill='white'>GD</text></svg>",
+      "imageSize": [36, 36],
+      "text": "荣申府·本帮菜.粤菜（延安路静安寺店）",
+      "title": "荣申府·本帮菜.粤菜（延安路静安寺店）",
+      "kTitle": "荣申府·本帮菜.粤菜（延安路静安寺店）",
+      "kScore": 4.9,
+      "kLabel": ["粤菜", "静安", "高奢"],
+      "ktext": "坐落于静安寺的粤菜馆",
+      "enabled": true
+    },
+    {
+      "position": [121.409044, 31.248653],
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%234f46e5'/><circle cx='32' cy='32' r='28' fill='none' stroke='white' stroke-width='4'/><text x='32' y='39' text-anchor='middle' font-size='18' font-family='Arial,sans-serif' font-weight='700' fill='white'>JP</text></svg>",
+      "imageSize": [36, 36],
+      "text": "孤独的寿喜烧（环宇城 MAX店）",
+      "title": "孤独的寿喜烧（环宇城 MAX店）",
+      "kTitle": "孤独的寿喜烧（环宇城 MAX店）",
+      "kScore": 4.4,
+      "kLabel": ["日式", "火锅"],
+      "ktext": "武宁地区美食排行榜第2",
+      "enabled": true
+    },
+    {
+      "position": [121.4088, 31.250466],
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%230f766e'/><circle cx='32' cy='32' r='28' fill='none' stroke='white' stroke-width='4'/><text x='32' y='39' text-anchor='middle' font-size='18' font-family='Arial,sans-serif' font-weight='700' fill='white'>YN</text></svg>",
+      "imageSize": [36, 36],
+      "text": "潘小烧·云南烧烤（真如环宇城 MAX店）",
+      "title": "潘小烧·云南烧烤（真如环宇城 MAX店）",
+      "kTitle": "潘小烧·云南烧烤（真如环宇城 MAX店）",
+      "kScore": 4.6,
+      "kLabel": ["云南", "牛肝菌", "芭蕉叶"],
+      "ktext": "手抓烧烤",
+      "enabled": true
+    },
+    {
+      "position": [121.407387, 31.251972],
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%230891b2'/><circle cx='32' cy='32' r='28' fill='none' stroke='white' stroke-width='4'/><text x='32' y='39' text-anchor='middle' font-size='18' font-family='Arial,sans-serif' font-weight='700' fill='white'>ZJ</text></svg>",
+      "imageSize": [36, 36],
+      "text": "钱珑·浙江菜（真如大都会店）",
+      "title": "钱珑·浙江菜（真如大都会店）",
+      "kTitle": "钱珑·浙江菜（真如大都会店）",
+      "kScore": 4.8,
+      "kLabel": ["江南", "海鲜", "正宴"],
+      "ktext": "乾隆应该爱吃",
+      "enabled": true
+    }
+  ]
+}
